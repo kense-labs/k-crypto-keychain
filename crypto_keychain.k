@@ -1,7 +1,7 @@
 namespace crypto_keychain;
 
 import std;
-import .internal.core;
+import .internal.crypto_keychain_core;
 
 struct CredEntry {
     service: u8[..31] = "",
@@ -41,7 +41,7 @@ fn store_cred(kc: Keychain&, service: const u8[:], account: const u8[:], secret:
     if kc.count >= 8 || service.len == 0 || service.len > 31 || account.len == 0 || account.len > 31 || secret.len > 63 {
         return false;
     }
-    let m = core::tag64(service, account, secret);
+    let m = crypto_keychain_core::tag64(service, account, secret);
     kc.entries[kc.count] = CredEntry { service: service, account: account, secret: secret, mac: m };
     kc.count += 1;
     return true;
@@ -58,7 +58,7 @@ fn load_keychain(kc: Keychain&, service: const u8[:], account: const u8[:], out:
     for i in kc.count {
         let e = kc.entries[i];
         if e.service[..] == service && e.account[..] == account {
-            if core::tag64(e.service[..], e.account[..], e.secret[..]) != e.mac {
+            if crypto_keychain_core::tag64(e.service[..], e.account[..], e.secret[..]) != e.mac {
                 return 4;
             }
             out = CredOut { secret: e.secret[..], ok: true };

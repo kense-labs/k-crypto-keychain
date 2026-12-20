@@ -1,4 +1,4 @@
-namespace core;
+namespace crypto_keychain_core;
 
 import std;
 
