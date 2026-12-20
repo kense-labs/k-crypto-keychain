@@ -15,5 +15,16 @@ fn main() {
     // Lock clears access again
     crypto_keychain::lock(kc);
     assert(crypto_keychain::load_keychain(kc, "kense-hub", "roy", out) == 1 && !out.ok && out.secret[..] == "");
+
+    // Invalid store/scope, missing cred, tampered MAC & diagnostics
+    assert(!crypto_keychain::store_cred(kc, "", "u", "s"));
+    crypto_keychain::unlock(kc);
+    assert(crypto_keychain::load_keychain(kc, "", "roy", out) == 2);
+    assert(crypto_keychain::load_keychain(kc, "kense-hub", "nobody", out) == 3);
+    kc.entries[0].mac ^= 1;
+    assert(crypto_keychain::load_keychain(kc, "kense-hub", "roy", out) == 4);
+    assert(crypto_keychain::keychain_diagnostic(2) == "invalid_scope");
+    assert(crypto_keychain::keychain_diagnostic(3) == "credential_not_found");
+    assert(crypto_keychain::keychain_diagnostic(4) == "integrity_violation");
     print("E2E OK");
 }
