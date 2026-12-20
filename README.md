@@ -1,6 +1,6 @@
 # k-crypto-keychain
 
-K0337 · 系统凭据存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0337 · 系统凭据存储 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 系统凭据存储抽象，按 service/account 隔离作用域并执行锁定保护，读取凭据前校验解锁状态与完整性标签，释放时清零。
 
@@ -11,7 +11,7 @@ K0337 · 系统凭据存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import crypto_keychain;`：
 
 ```sh
-k add kense-labs/k-crypto-keychain --version "^0.1.0"
+k add kense-labs/k-crypto-keychain --version "^0.1.1"
 k lock
 k audit
 ```
