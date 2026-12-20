@@ -1,0 +1,8 @@
+{
+  "scope": "系统凭据存储抽象，按 service/account 隔离作用域并执行锁定保护，读取凭据前校验解锁状态与完整性标签，释放时清零。",
+  "domain": "覆盖解锁/锁定状态、service/account 匹配、缺失条目与空名称拒绝共 32 组样本。",
+  "mutant": [
+    "if kc.locked {",
+    "if kc.locked && false {"
+  ]
+}
